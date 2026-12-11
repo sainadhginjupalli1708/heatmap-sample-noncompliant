@@ -1,3 +1,4 @@
+name: L2-tests
 on:
   workflow_call:
     inputs:
@@ -10,7 +11,7 @@ env:
   REPO_NAME: "noncompliant"
 
 jobs:
-  integration:
+  L2-tests:
     name: Build and run L2 tests
     runs-on: ubuntu-22.04
     steps:
@@ -23,6 +24,6 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: integration-report
+          name: artifacts-L2-noncompliant
           path: rdkL2TestResults.json
           if-no-files-found: warn
