@@ -1,5 +1,4 @@
-# Non-compliant: workflow name, job id and artifact name
-name: Unit Tests
+name: Component verification
 
 on:
   workflow_call:
@@ -10,7 +9,7 @@ on:
         type: string
 
 jobs:
-  unit-tests:
+  component-check:
     name: Build and run unit tests
     runs-on: ubuntu-22.04
     steps:
@@ -23,6 +22,6 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: test-results
+          name: component-report
           path: rdkL1TestResults.json
           if-no-files-found: warn
