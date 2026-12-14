@@ -1,4 +1,4 @@
-name: Component verification
+name: Component verification retry
 
 on:
   workflow_call:
@@ -18,7 +18,7 @@ env:
   ENABLE_CACHE: "false"
 
 jobs:
-  component-check:
+  component-check-retry:
     name: Build and run unit tests
     runs-on: ubuntu-22.04
     strategy:
@@ -698,7 +698,7 @@ jobs:
         if: ${{ !env.ACT }}
         uses: actions/upload-artifact@v4
         with:
-          name: component-report
+          name: component-report-retry
           path: |
             coverage/
             valgrind_log
