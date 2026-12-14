@@ -1,3 +1,4 @@
+name: L2-tests
 
 on:
   workflow_call:
@@ -15,7 +16,7 @@ env:
   AUTOMATICS_PASSCODE: ${{ secrets. AUTOMATICS_PASSCODE}}
 
 jobs:
-  integration:
+  L2-tests:
     name: Build and run L2 tests
     runs-on: ubuntu-22.04
     strategy:
@@ -936,7 +937,7 @@ jobs:
         if: ${{ !env.ACT }}
         uses: actions/upload-artifact@v4
         with:
-          name: integration-report
+          name: artifacts-L2-noncompliant
           path: |
             coverage/
             valgrind_log
